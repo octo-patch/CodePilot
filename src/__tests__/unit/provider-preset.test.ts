@@ -85,6 +85,9 @@ describe('Preset Schema Validation', () => {
       assert.equal(preset.baseUrl, baseUrl);
       assert.equal(preset.protocol, 'anthropic');
 
+      const m4 = preset.defaultModels.find(model => model.modelId === 'MiniMax-M4');
+      assert.equal(m4?.upstreamModelId, 'MiniMax-M4');
+      assert.equal(m4?.capabilities?.contextWindow, 1000000);
       const m3 = preset.defaultModels.find(model => model.modelId === 'MiniMax-M3');
       assert.deepEqual(m3, {
         modelId: 'MiniMax-M3',
